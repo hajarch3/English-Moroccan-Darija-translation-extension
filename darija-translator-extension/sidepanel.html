@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Darija Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #FFF7D1;
+      font-family: "Inter", sans-serif;
+      margin: 0;
+      padding: 20px;
+      color: #3a3a3a;
+      width: 400px;
+      min-height: 300px;
+    }
+
+    .app-container {
+      max-width: 100%;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 5px;
+      color: #6B5000;
+      font-size: 24px;
+    }
+
+    .sub {
+      text-align: center;
+      color: #8c7a36;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      border-radius: 12px;
+      border: 1px solid #ecdba4;
+      padding: 12px;
+      font-size: 15px;
+      background: #fffbe8;
+      outline: none;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
+    textarea:focus {
+      border-color: #d2b75b;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      background: #F4D06F;
+      border: none;
+      padding: 14px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      color: #694700;
+      flex: 1;
+    }
+
+    button:hover {
+      background: #f1c853;
+    }
+
+    button:disabled {
+      background: #e0e0e0;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    #clearBtn {
+      background: #e0e0e0;
+      color: #666;
+    }
+
+    #copyBtn {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .translation-card {
+      margin-top: 20px;
+      padding: 18px;
+      background: #FFF4B8;
+      border-left: 4px solid #F4D06F;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 60px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .hidden { 
+      display: none; 
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(244, 208, 111, 0.3);
+      border-radius: 50%;
+      border-top-color: #F4D06F;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    .error {
+      background: #FFE8E8;
+      color: #D32F2F;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <h1>🇲🇦 Darija Translator</h1>
+    <div class="sub">English → Moroccan Arabic</div>
+    
+    <textarea id="input" placeholder="1. Type text here OR
+2. Select text on any webpage
+3. Right-click → 'Translate to Darija'
+4. It will auto-translate here!"></textarea>
+    
+    <div class="button-group">
+      <button id="translateBtn">Translate</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+    
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p style="margin-top: 10px; color: #8c7a36;">Translating...</p>
+    </div>
+    
+    <div id="errorContainer" class="error hidden"></div>
+    
+    <div id="translationCard" class="translation-card hidden"></div>
+    
+    <div id="actionButtons" style="display: none; margin-top: 10px;">
+      <button id="copyBtn">📋 Copy Translation</button>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html> 
+<!-- front -->
